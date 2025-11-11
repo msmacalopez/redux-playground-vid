@@ -3,7 +3,7 @@
 npm install @reduxjs/toolkit // helps to create our store
 npm install react-redux //agent to use redux in react, connecting tool
 
-### Incomplete set up for store
+### Incomplete set up for Store
 
 import { configureStore } from "@reduxjs/toolkit";
 
@@ -39,6 +39,7 @@ state.count = state.count - 1;
 
 //reducer: is the state "count", like initialState
 //actions: are the functions
+
 const { reducer, actions } = counterSlice;
 
 export const { increase, decrease } = actions;
@@ -56,7 +57,7 @@ import store from "./Redux/store.js";
 
 ### Create specific Slice file (done)
 
-### Add the Slice to the Store (done)
+### Add the Slice to the Store:
 
 import counterReducer from "./counterSlice.js";
 
@@ -66,7 +67,7 @@ counter:counterReducer, //Added
 },
 });
 
-### Create an Action file to dispatch the slice action
+### Create an Action file to dispatch the slice action (done after)
 
 ### Call the Action from the component - read data in Display.jsx:
 
@@ -119,4 +120,17 @@ return (
 
 export default App;
 
+## Creation of Redux:
+
+1. Create REDUX files: store.js and counterSlice.js
+2. Incorporate the Slice inside the Store (import reducer in Store)
+3. Wrap <App/> with Provider and store as prompt
+4. useSelector() to reed the data in the component that is needed
+5. useDispatch to update the state in the component where is updated. Example: here in App.jsx
+
 ## Data Flow:
+
+1. we update de data in App.jsx (or other) component
+2. Slice functions update the data in the Store
+3. main.jsx component get the data because wraps <App/> with the store information. So State is knows through the whole app
+4. data is use/read in Display Component (or any component that uses the useSelector)
